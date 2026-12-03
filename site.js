@@ -24,7 +24,12 @@
     }
     return "en";
   }
-  var lang = load(LANG_KEY, ["en", "uk"]) || detectLang();
+  // ?lang=uk or ?lang=en in the link (the app opens pages in its own language) wins for this visit.
+  function langFromURL() {
+    var match = /[?&]lang=(en|uk)(&|$)/.exec(window.location.search);
+    return match ? match[1] : null;
+  }
+  var lang = langFromURL() || load(LANG_KEY, ["en", "uk"]) || detectLang();
 
   function applyLang() {
     root.setAttribute("data-lang", lang);
