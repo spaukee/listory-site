@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Listory — your reading journal</title>
-  <meta name="title-en" content="Listory — your reading journal">
-  <meta name="title-uk" content="Listory — твій читацький щоденник">
-  <meta name="description" content="Listory is a calm reading journal for iPhone: your library, reading progress and stats, synced with iCloud. No account, no ads.">
+  <title>Listory — the reading journal you'll actually keep</title>
+  <meta name="title-en" content="Listory — the reading journal you'll actually keep">
+  <meta name="title-uk" content="Listory — читацький щоденник, який хочеться вести">
+  <meta name="description" content="A reading journal for iPhone: your library, progress and stats. No ads, free, no limits, no sign-up.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Listory — your reading journal">
-  <meta property="og:description" content="A calm reading journal for iPhone. No account, no ads.">
+  <meta property="og:title" content="Listory — the reading journal you'll actually keep">
+  <meta property="og:description" content="No ads. Free. No limits. No sign-up.">
   <meta property="og:url" content="https://listory.ink/">
   <!-- After release, add the App Store smart banner (replace the ID):
   <meta name="apple-itunes-app" content="app-id=0000000000"> -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2330'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F6F1E7'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F7F2E8'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <script src="lang.js"></script>
+  <script src="site.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -24,9 +24,15 @@
       <nav>
         <a href="support.html"><span class="en">Support</span><span class="uk">Підтримка</span></a>
         <a href="privacy.html"><span class="en">Privacy</span><span class="uk">Конфіденційність</span></a>
-        <span class="langs" role="group" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+        <span class="controls">
+          <span class="langs" role="group" aria-label="Language">
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+          </span>
+          <button type="button" class="theme-toggle" data-toggle-theme aria-label="Dark theme">
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          </button>
         </span>
       </nav>
     </header>
@@ -34,20 +40,27 @@
     <main>
       <section class="hero">
         <h1>
-          <span class="en">Your reading, quietly kept.</span>
-          <span class="uk">Твоє читання — спокійно і в порядку.</span>
+          <span class="en">The reading journal you'll actually keep.</span>
+          <span class="uk">Читацький щоденник, який хочеться вести.</span>
         </h1>
         <p class="lead">
-          <span class="en">Listory is a reading journal for iPhone. Keep your library, log your progress and see how your reading grows — without accounts, ads or noise.</span>
-          <span class="uk">Listory — читацький щоденник для iPhone. Тримай свою бібліотеку, відмічай прогрес і дивись, як росте твоє читання — без акаунтів, реклами й зайвого шуму.</span>
+          <span class="en">Your library, reading progress and stats — beautifully simple, on iPhone.</span>
+          <span class="uk">Твоя бібліотека, прогрес і статистика читання — просто й красиво, на iPhone.</span>
         </p>
 
-        <!-- Replace the App Store link after release and remove aria-disabled. -->
+        <ul class="pills">
+          <li><span class="en">No ads</span><span class="uk">Без реклами</span></li>
+          <li><span class="en">Free</span><span class="uk">Без оплати</span></li>
+          <li><span class="en">No limits</span><span class="uk">Без обмежень</span></li>
+          <li><span class="en">No sign-up</span><span class="uk">Без реєстрації</span></li>
+        </ul>
+
+        <!-- After release: put the App Store link here and remove aria-disabled. -->
         <a class="btn" href="#" aria-disabled="true">
           <span class="en">Coming soon to the App Store</span>
           <span class="uk">Незабаром в App Store</span>
         </a>
-        <!-- Replace with your public TestFlight link. -->
+        <!-- Replace REPLACE_ME with your public TestFlight link. -->
         <a class="btn secondary" href="https://testflight.apple.com/join/REPLACE_ME">
           <span class="en">Join the beta</span>
           <span class="uk">Долучитися до бети</span>
@@ -59,57 +72,34 @@
       <section class="features">
         <div>
           <h3><span class="en">Your library</span><span class="uk">Твоя бібліотека</span></h3>
-          <p>
-            <span class="en">Every book in one place — what you want to read, what you're reading and what you've finished.</span>
-            <span class="uk">Усі книжки в одному місці: що хочеш прочитати, що читаєш зараз і що вже прочитав.</span>
-          </p>
+          <p><span class="en">Want to read, reading, finished — every book in its place.</span><span class="uk">Хочу прочитати, читаю, прочитано — кожна книжка на своєму місці.</span></p>
         </div>
         <div>
-          <h3><span class="en">Add a book in seconds</span><span class="uk">Книжка за кілька секунд</span></h3>
-          <p>
-            <span class="en">Search by title or author, scan the barcode, or add it by hand.</span>
-            <span class="uk">Пошук за назвою чи автором, сканер штрихкоду або ручне додавання.</span>
-          </p>
+          <h3><span class="en">Add in seconds</span><span class="uk">Додавай за секунди</span></h3>
+          <p><span class="en">Search, scan the barcode or add a book by hand.</span><span class="uk">Пошук, сканер штрихкоду або вручну.</span></p>
         </div>
         <div>
-          <h3><span class="en">Progress you can see</span><span class="uk">Прогрес, який видно</span></h3>
-          <p>
-            <span class="en">Log the pages you read and watch your stats fill up month by month.</span>
-            <span class="uk">Відмічай прочитані сторінки й дивись, як місяць за місяцем наповнюється статистика.</span>
-          </p>
+          <h3><span class="en">Progress and stats</span><span class="uk">Прогрес і статистика</span></h3>
+          <p><span class="en">Log your pages and see your reading grow month by month.</span><span class="uk">Відмічай сторінки й дивись, як читання росте з місяця в місяць.</span></p>
         </div>
         <div>
-          <h3><span class="en">Synced with iCloud</span><span class="uk">Синхронізація через iCloud</span></h3>
-          <p>
-            <span class="en">Your journal follows you across your devices through your own iCloud.</span>
-            <span class="uk">Твій щоденник синхронізується між пристроями через твій власний iCloud.</span>
-          </p>
-        </div>
-        <div>
-          <h3><span class="en">Private by design</span><span class="uk">Приватність за замовчуванням</span></h3>
-          <p>
-            <span class="en">No account, no ads, no tracking. Your reading belongs to you.</span>
-            <span class="uk">Без акаунта, реклами й стеження. Твоє читання належить тобі.</span>
-          </p>
-        </div>
-        <div>
-          <h3><span class="en">Bring your history</span><span class="uk">Перенеси свою історію</span></h3>
-          <p>
-            <span class="en">Import your books from Goodreads and other apps, and keep going where you left off.</span>
-            <span class="uk">Імпортуй книжки з Goodreads та інших застосунків і продовжуй з того місця, де зупинився.</span>
-          </p>
+          <h3><span class="en">iCloud and import</span><span class="uk">iCloud та імпорт</span></h3>
+          <p><span class="en">Synced across your devices. Bring your books from Goodreads and other apps.</span><span class="uk">Синхронізація між пристроями. Перенеси книжки з Goodreads та інших застосунків.</span></p>
         </div>
       </section>
 
       <section class="plus">
-        <h2><span class="en">Listory <em>Plus</em></span><span class="uk">Listory <em>Plus</em></span></h2>
+        <div class="plus-head">
+          <div class="books" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h2>Listory <span class="plus-word"><span class="c1">P</span><span class="c2">l</span><span class="c3">u</span><span class="c4">s</span></span></h2>
+        </div>
         <p>
-          <span class="en">Everything you need to keep a reading journal is free. Plus adds a little more, and supports an independent developer from Ukraine.</span>
-          <span class="uk">Усе, що потрібно для читацького щоденника, — безкоштовно. Plus додає трохи більше і підтримує незалежного розробника з України.</span>
+          <span class="en">Optional extras for those who want more — and a way to support an independent developer from Ukraine.</span>
+          <span class="uk">Необов'язкові доповнення для тих, хто хоче більше, — і спосіб підтримати незалежного розробника з України.</span>
         </p>
         <ul>
-          <li><span class="en">Advanced reading stats</span><span class="uk">Розширена статистика читання</span></li>
-          <li><span class="en">Themes and app icons</span><span class="uk">Теми та іконки застосунку</span></li>
+          <li><span class="en">Advanced stats</span><span class="uk">Розширена статистика</span></li>
+          <li><span class="en">Themes and app icons</span><span class="uk">Теми та іконки</span></li>
           <li><span class="en">Widgets</span><span class="uk">Віджети</span></li>
           <li><span class="en">Reading timer with Live Activity</span><span class="uk">Таймер читання з Live Activity</span></li>
         </ul>
@@ -120,7 +110,7 @@
       <span>© 2026 Listory</span>
       <span>
         <a href="support.html"><span class="en">Support</span><span class="uk">Підтримка</span></a> ·
-        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="uk">Політика конфіденційності</span></a> ·
+        <a href="privacy.html"><span class="en">Privacy</span><span class="uk">Конфіденційність</span></a> ·
         <a href="mailto:support@listory.ink">support@listory.ink</a>
       </span>
     </footer>

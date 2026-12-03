@@ -8,9 +8,9 @@
   <meta name="title-uk" content="Підтримка — Listory">
   <meta name="description" content="Help and answers for Listory, the reading journal for iPhone.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2330'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F6F1E7'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F7F2E8'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <script src="lang.js"></script>
+  <script src="site.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -19,9 +19,15 @@
       <nav>
         <a href="support.html" aria-current="page"><span class="en">Support</span><span class="uk">Підтримка</span></a>
         <a href="privacy.html"><span class="en">Privacy</span><span class="uk">Конфіденційність</span></a>
-        <span class="langs" role="group" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+        <span class="controls">
+          <span class="langs" role="group" aria-label="Language">
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+          </span>
+          <button type="button" class="theme-toggle" data-toggle-theme aria-label="Dark theme">
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          </button>
         </span>
       </nav>
     </header>
@@ -102,7 +108,7 @@
       <span>© 2026 Listory</span>
       <span>
         <a href="./"><span class="en">Home</span><span class="uk">Головна</span></a> ·
-        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="uk">Політика конфіденційності</span></a> ·
+        <a href="privacy.html"><span class="en">Privacy</span><span class="uk">Конфіденційність</span></a> ·
         <a href="mailto:support@listory.ink">support@listory.ink</a>
       </span>
     </footer>

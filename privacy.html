@@ -8,9 +8,9 @@
   <meta name="title-uk" content="Політика конфіденційності — Listory">
   <meta name="description" content="How Listory handles your data: no account, no ads, no tracking.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2330'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F6F1E7'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F7F2E8'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <script src="lang.js"></script>
+  <script src="site.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -19,105 +19,73 @@
       <nav>
         <a href="support.html"><span class="en">Support</span><span class="uk">Підтримка</span></a>
         <a href="privacy.html" aria-current="page"><span class="en">Privacy</span><span class="uk">Конфіденційність</span></a>
-        <span class="langs" role="group" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+        <span class="controls">
+          <span class="langs" role="group" aria-label="Language">
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="uk" aria-pressed="false">UA</button>
+          </span>
+          <button type="button" class="theme-toggle" data-toggle-theme aria-label="Dark theme">
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          </button>
         </span>
       </nav>
     </header>
 
     <main class="prose">
-
-      <!-- ============ ENGLISH ============ -->
       <article class="en" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective: 2 December 2026</p>
+        <p class="meta">Effective: 3 December 2026</p>
+        <div class="callout"><strong>In short:</strong> Listory doesn't collect personal data. No account, no ads, no tracking, no analytics. Your library stays on your device and in your own iCloud.</div>
 
-        <div class="callout">
-          <strong>The short version:</strong> Listory doesn't collect your personal data. There is no account, no advertising, no tracking and no analytics. Your library lives on your device and, if you choose, in your own private iCloud — which I can't access.
-        </div>
+        <h2>Your data</h2>
+        <p>Your books, progress, ratings, notes and settings are stored on your device and, if iCloud is on, synced through your private iCloud database. The developer runs no servers for your data and can't see it.</p>
 
-        <h2>Who is responsible</h2>
-        <p>Listory is developed by [YOUR FULL NAME], an individual entrepreneur registered in Ukraine ("I", "me"). For any privacy question, write to <a href="mailto:support@listory.ink">support@listory.ink</a>.</p>
+        <h2>Book search</h2>
+        <p>When you search or scan a barcode, the search text or ISBN is sent over an encrypted connection to public book catalogues and bookstore websites to get the book's details and cover. Nothing about you is included, though — as with any web request — those servers see your IP address. Searches aren't stored.</p>
 
-        <h2>What Listory stores, and where</h2>
-        <p>The books you add, their statuses, your reading progress, ratings, notes, quotes and app settings are stored on your device. If iCloud is turned on, this data is synced between your devices through Apple's iCloud, in a private database that belongs to your Apple Account. I don't run any servers for your data and have no way to see it. Apple's handling of iCloud data is described in <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
-
-        <h2>Looking up books</h2>
-        <p>When you search for a book or scan a barcode, Listory sends the search text or ISBN over an encrypted connection to public book catalogues and bookstore websites to fetch the book's details and cover. These requests don't include your name, Apple Account or library. As with any request on the internet, the receiving server can see your device's IP address. I don't store your searches.</p>
-
-        <h2>Camera and photos</h2>
-        <p>Listory uses the camera only when you choose to scan a barcode or take a photo (for example, of a cover or a page). Images are processed on your device. A photo you decide to keep in your library is stored like the rest of your data — on your device and in your iCloud. Nothing is sent to me.</p>
+        <h2>Camera</h2>
+        <p>The camera is used only when you scan a barcode or take a photo. Images are processed on your device; photos you keep are stored with your library.</p>
 
         <h2>Purchases</h2>
-        <p>Listory Plus is sold through the App Store. Payments are processed by Apple; I never receive your payment details. The app checks whether you have Listory Plus using Apple's StoreKit on your device. I receive only the anonymous sales reports Apple provides to all developers.</p>
+        <p>Listory Plus is sold through the App Store. Apple processes payments; the developer never sees your payment details.</p>
 
         <h2>Crash reports</h2>
-        <p>If you have chosen to share analytics with app developers in your iPhone settings, Apple may send me anonymous crash and performance reports. I use them only to fix problems. You can change this in Settings › Privacy &amp; Security › Analytics &amp; Improvements.</p>
+        <p>Only if you allow sharing with app developers in your iPhone settings, Apple may send anonymous crash reports. They're used only to fix bugs.</p>
 
-        <h2>What Listory doesn't do</h2>
-        <ul>
-          <li>No account or sign-up.</li>
-          <li>No advertising and no ad identifiers.</li>
-          <li>No third-party analytics or tracking.</li>
-          <li>No selling or sharing of personal data.</li>
-        </ul>
+        <h2>Your control</h2>
+        <p>Edit or delete anything in the app; remove Listory's iCloud data in Settings › [your name] › iCloud › Manage Storage. Questions: <a href="mailto:support@listory.ink">support@listory.ink</a>.</p>
 
-        <h2>Your choices and rights</h2>
-        <p>Because I don't hold your data, you are always in control of it. You can edit or delete anything in the app, and remove Listory's iCloud data in Settings › [your name] › iCloud › Manage Storage. If you have questions about your rights under the GDPR or other privacy laws, write to me and I'll answer.</p>
-
-        <h2>Children</h2>
-        <p>Listory doesn't knowingly collect personal data from anyone, including children.</p>
-
-        <h2>Changes to this policy</h2>
-        <p>If this policy changes, I'll update it on this page and change the date above. Significant changes will also be mentioned in the app's release notes.</p>
+        <h2>Changes</h2>
+        <p>Any updates will be posted here with a new date.</p>
       </article>
 
-      <!-- ============ УКРАЇНСЬКА ============ -->
       <article class="uk" lang="uk">
         <h1>Політика конфіденційності</h1>
-        <p class="meta">Чинна з 2 грудня 2026 року</p>
+        <p class="meta">Чинна з 3 грудня 2026 року</p>
+        <div class="callout"><strong>Коротко:</strong> Listory не збирає персональних даних. Без акаунта, реклами, стеження й аналітики. Твоя бібліотека зберігається на пристрої та у твоєму власному iCloud.</div>
 
-        <div class="callout">
-          <strong>Коротко:</strong> Listory не збирає твоїх персональних даних. Немає акаунта, реклами, стеження чи аналітики. Твоя бібліотека зберігається на пристрої та — якщо ти цього хочеш — у твоєму приватному iCloud, до якого я не маю доступу.
-        </div>
-
-        <h2>Хто відповідає</h2>
-        <p>Listory розробляє [ТВОЄ ПОВНЕ ІМ'Я], фізична особа — підприємець, зареєстрований в Україні («я»). З будь-яких питань щодо конфіденційності пиши на <a href="mailto:support@listory.ink">support@listory.ink</a>.</p>
-
-        <h2>Що зберігає Listory і де</h2>
-        <p>Додані книжки, їхні статуси, прогрес читання, оцінки, нотатки, цитати й налаштування застосунку зберігаються на твоєму пристрої. Якщо iCloud увімкнено, ці дані синхронізуються між твоїми пристроями через iCloud від Apple — у приватній базі, що належить твоєму Apple Account. Я не маю серверів для твоїх даних і не можу їх бачити. Як Apple обробляє дані iCloud, описано в <a href="https://www.apple.com/legal/privacy/">Політиці конфіденційності Apple</a>.</p>
+        <h2>Твої дані</h2>
+        <p>Книжки, прогрес, оцінки, нотатки й налаштування зберігаються на пристрої, а якщо iCloud увімкнено — синхронізуються через твою приватну базу в iCloud. Розробник не має серверів для твоїх даних і не бачить їх.</p>
 
         <h2>Пошук книжок</h2>
-        <p>Коли ти шукаєш книжку або скануєш штрихкод, Listory надсилає текст пошуку чи ISBN захищеним з'єднанням до публічних книжкових каталогів і сайтів книгарень, щоб отримати опис і обкладинку. Ці запити не містять твого імені, Apple Account чи бібліотеки. Як і під час будь-якого запиту в інтернеті, сервер-одержувач бачить IP-адресу пристрою. Я не зберігаю твоїх пошукових запитів.</p>
+        <p>Під час пошуку чи сканування штрихкоду текст запиту або ISBN надсилається захищеним з'єднанням до публічних книжкових каталогів і сайтів книгарень, щоб отримати опис і обкладинку. Жодних даних про тебе там немає, хоча — як і під час будь-якого запиту в інтернеті — ці сервери бачать IP-адресу. Запити не зберігаються.</p>
 
-        <h2>Камера і фото</h2>
-        <p>Listory використовує камеру лише тоді, коли ти сам вирішуєш відсканувати штрихкод або сфотографувати щось (наприклад, обкладинку чи сторінку). Зображення обробляються на пристрої. Фото, яке ти вирішиш зберегти в бібліотеці, зберігається так само, як інші твої дані, — на пристрої та в твоєму iCloud. Мені нічого не надсилається.</p>
+        <h2>Камера</h2>
+        <p>Камера вмикається лише тоді, коли ти скануєш штрихкод або робиш фото. Зображення обробляються на пристрої, а збережені фото лишаються у твоїй бібліотеці.</p>
 
         <h2>Покупки</h2>
-        <p>Listory Plus продається через App Store. Платежі обробляє Apple, я ніколи не отримую твоїх платіжних даних. Застосунок перевіряє наявність Listory Plus за допомогою StoreKit від Apple на твоєму пристрої. Я отримую лише анонімні звіти про продажі, які Apple надає всім розробникам.</p>
+        <p>Listory Plus продається через App Store. Платежі обробляє Apple, розробник не бачить твоїх платіжних даних.</p>
 
         <h2>Звіти про збої</h2>
-        <p>Якщо в налаштуваннях iPhone ти дозволив ділитися аналітикою з розробниками, Apple може надсилати мені анонімні звіти про збої та продуктивність. Я використовую їх лише для виправлення помилок. Змінити це можна в Налаштування › Приватність і безпека › Аналітика й покращення.</p>
+        <p>Лише якщо ти дозволив у налаштуваннях iPhone ділитися даними з розробниками, Apple може надсилати анонімні звіти про збої. Вони використовуються тільки для виправлення помилок.</p>
 
-        <h2>Чого Listory не робить</h2>
-        <ul>
-          <li>Не вимагає акаунта чи реєстрації.</li>
-          <li>Не показує реклами й не використовує рекламних ідентифікаторів.</li>
-          <li>Не використовує сторонньої аналітики чи стеження.</li>
-          <li>Не продає і не передає персональних даних.</li>
-        </ul>
+        <h2>Твій контроль</h2>
+        <p>Будь-що можна змінити чи видалити в застосунку, а дані Listory в iCloud — у Налаштування › [твоє ім'я] › iCloud › Керувати сховищем. Питання: <a href="mailto:support@listory.ink">support@listory.ink</a>.</p>
 
-        <h2>Твій вибір і права</h2>
-        <p>Оскільки я не зберігаю твоїх даних, ти завжди їх контролюєш. Будь-що можна змінити чи видалити в застосунку, а дані Listory в iCloud — прибрати в Налаштування › [твоє ім'я] › iCloud › Керувати сховищем. Якщо маєш питання щодо своїх прав за GDPR чи іншим законодавством про захист даних, напиши мені — я відповім.</p>
-
-        <h2>Діти</h2>
-        <p>Listory свідомо не збирає персональних даних ні від кого, зокрема від дітей.</p>
-
-        <h2>Зміни до політики</h2>
-        <p>Якщо політика зміниться, я оновлю її на цій сторінці й зміню дату вгорі. Про суттєві зміни також буде сказано в описі оновлення застосунку.</p>
+        <h2>Зміни</h2>
+        <p>Оновлення політики з'являтимуться на цій сторінці з новою датою.</p>
       </article>
-
     </main>
 
     <footer class="site">

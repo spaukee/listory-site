@@ -1,23 +1,51 @@
-/* Listory — "Paper & Ink" */
+/* Listory — "Paper & Ink". Colors match the app's asset catalog. */
+
+/* Light (default) */
 :root {
-  --paper: #F6F1E7;
-  --paper-2: #EFE7D7;
+  color-scheme: light;
+  --paper: #F7F2E8;
+  --surface: #FFFDF8;
   --ink: #1E2330;
-  --ink-soft: #545A69;
-  --accent: #2B4C7E;
-  --rule: #DCD2BF;
+  --ink-soft: #635D52;
+  --rule: #E6DDCB;
+  --accent: #1F3A5F;
+  /* Listory Plus */
+  --p1: #2E7D4F; /* green */
+  --p2: #C94B31; /* coral */
+  --p3: #C28410; /* amber */
+  --p4: #3567B5; /* blue */
   --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Dark: chosen with the toggle… */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14171D;
+  --surface: #1D2129;
+  --ink: #ECE6D8;
+  --ink-soft: #A9A294;
+  --rule: #2D323C;
+  --accent: #8DB2E2;
+  --p1: #6FCB93;
+  --p2: #F08A6E;
+  --p3: #F2C14E;
+  --p4: #86AEEF;
+}
+/* …or following the system, unless light was chosen */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #15181F;
-    --paper-2: #1C202A;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #14171D;
+    --surface: #1D2129;
     --ink: #ECE6D8;
-    --ink-soft: #A7A194;
-    --accent: #93B1DE;
-    --rule: #2C313D;
+    --ink-soft: #A9A294;
+    --rule: #2D323C;
+    --accent: #8DB2E2;
+    --p1: #6FCB93;
+    --p2: #F08A6E;
+    --p3: #F2C14E;
+    --p4: #86AEEF;
   }
 }
 
@@ -33,10 +61,10 @@ body {
   color: var(--ink);
   font: 17px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  transition: background-color .2s ease, color .2s ease;
 }
 
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 
 /* Header */
 header.site {
@@ -54,10 +82,11 @@ header.site {
   text-decoration: none;
 }
 .brand span { color: var(--accent); }
-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
 nav a { color: var(--ink-soft); text-decoration: none; font-size: 15px; }
 nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
 
+.controls { display: inline-flex; align-items: center; gap: 8px; }
 .langs {
   display: inline-flex;
   border: 1px solid var(--rule);
@@ -75,19 +104,51 @@ nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
 }
 .langs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
+.theme-toggle {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+
 /* Type */
 h1, h2, h3 {
   font-family: var(--serif);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 a { color: var(--accent); }
 
 /* Home */
-.hero { padding: 48px 0 32px; }
-.hero h1 { font-size: clamp(38px, 7vw, 58px); margin: 0 0 16px; }
-.hero .lead { font-size: 20px; color: var(--ink-soft); max-width: 560px; margin: 0 0 28px; }
+.hero { padding: 40px 0 8px; }
+.hero h1 { font-size: clamp(38px, 7vw, 56px); margin: 0 0 14px; }
+.hero .lead { font-size: 20px; color: var(--ink-soft); max-width: 520px; margin: 0 0 22px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+.pills li {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
 
 .btn {
   display: inline-block;
@@ -100,43 +161,60 @@ a { color: var(--accent); }
   margin: 0 10px 10px 0;
 }
 .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
-.btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[aria-disabled="true"] { background: transparent; color: var(--ink-soft); border: 1px dashed var(--rule); pointer-events: none; }
 
-hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
 
 .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px 36px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 36px;
 }
-.features h3 { font-size: 20px; margin: 0 0 6px; }
+.features h3 { font-size: 20px; margin: 0 0 4px; }
 .features p { margin: 0; color: var(--ink-soft); }
 
+/* Listory Plus */
 .plus {
-  background: var(--paper-2);
+  background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 24px 28px;
-  margin: 48px 0 0;
+  margin: 44px 0 0;
 }
-.plus h2 { margin: 0 0 8px; font-size: 26px; }
-.plus h2 em { color: var(--accent); }
-.plus ul { margin: 12px 0 0; padding-left: 20px; color: var(--ink-soft); }
-.plus li { margin: 4px 0; }
+.plus-head { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 8px; }
+.plus h2 { margin: 0; font-size: 28px; }
+.plus-word .c1 { color: var(--p1); }
+.plus-word .c2 { color: var(--p2); }
+.plus-word .c3 { color: var(--p3); }
+.plus-word .c4 { color: var(--p4); }
+.plus p { margin: 0 0 12px; color: var(--ink-soft); }
+.plus ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 20px; }
+.plus li { display: flex; align-items: center; gap: 10px; }
+.plus li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--p1); flex: none; }
+.plus li:nth-child(4n+2)::before { background: var(--p2); }
+.plus li:nth-child(4n+3)::before { background: var(--p3); }
+.plus li:nth-child(4n+4)::before { background: var(--p4); }
+
+/* Four books on a shelf, as in the app */
+.books { display: flex; align-items: flex-end; gap: 2.5px; height: 30px; padding-right: 3px; }
+.books i { display: block; border-radius: 2px; }
+.books i:nth-child(1) { width: 8px;  height: 25px; background: var(--p1); }
+.books i:nth-child(2) { width: 10px; height: 30px; background: var(--p2); }
+.books i:nth-child(3) { width: 7px;  height: 23px; background: var(--p3); }
+.books i:nth-child(4) { width: 9px;  height: 28px; background: var(--p4); transform: rotate(9deg); transform-origin: bottom left; }
 
 /* Text pages */
-.prose { padding-bottom: 8px; }
-.prose h1 { font-size: clamp(32px, 6vw, 42px); margin: 24px 0 8px; }
-.prose h2 { font-size: 23px; margin: 36px 0 8px; }
-.prose .meta { color: var(--ink-soft); font-size: 15px; margin-top: 0; }
+.prose h1 { font-size: clamp(32px, 6vw, 42px); margin: 20px 0 8px; }
+.prose h2 { font-size: 22px; margin: 30px 0 6px; }
+.prose p { margin: 0 0 12px; }
+.prose .meta { color: var(--ink-soft); font-size: 15px; }
 .prose ul { padding-left: 20px; }
-.prose li { margin: 6px 0; }
 .callout {
-  background: var(--paper-2);
+  background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 14px;
   padding: 18px 22px;
-  margin: 24px 0;
+  margin: 22px 0;
 }
 
 details { border-top: 1px solid var(--rule); padding: 14px 0; }
@@ -153,12 +231,12 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; position: absolute; right: 0; top: 0; color: var(--ink-soft); }
 details[open] summary::after { content: "–"; }
-details p, details ol, details ul { color: var(--ink-soft); margin: 10px 0 4px; }
+details p { color: var(--ink-soft); margin: 10px 0 4px; }
 
 /* Footer */
 footer.site {
-  margin-top: 64px;
-  padding: 28px 0 40px;
+  margin-top: 56px;
+  padding: 24px 0 40px;
   border-top: 1px solid var(--rule);
   color: var(--ink-soft);
   font-size: 14px;
