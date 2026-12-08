@@ -140,15 +140,6 @@ a { color: var(--accent); }
 .hero h1 { font-size: clamp(38px, 7vw, 56px); margin: 0 0 14px; }
 .hero .lead { font-size: 20px; color: var(--ink-soft); max-width: 520px; margin: 0 0 22px; }
 
-.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
-.pills li {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
 
 .btn {
   display: inline-block;
@@ -162,6 +153,32 @@ a { color: var(--accent); }
 }
 .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
 .btn[aria-disabled="true"] { background: transparent; color: var(--ink-soft); border: 1px dashed var(--rule); pointer-events: none; }
+
+.perks {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.perks li {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.perks strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
 
 hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
 
